@@ -4,9 +4,9 @@ import com.ericbouchut.java.springboot.bankapp.accounts.model.Account;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
+import java.util.List;
 
 @Repository
 public interface AccountRepository extends CrudRepository<Account, Integer> {
-    Optional<Account> findByCustomerId(int customerId);
+    List<Account> findByCustomerId(int customerId);
 }

@@ -5,6 +5,8 @@ import com.ericbouchut.java.springboot.bankapp.accounts.repository.AccountReposi
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 public class AccountController {
 
@@ -15,9 +17,7 @@ public class AccountController {
     }
 
     @GetMapping("/account/{customerId}")
-    public ResponseEntity<Account> getAccountDetails(@PathVariable("customerId") int customerId) {
-        return accountRepository.findByCustomerId(customerId)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<List<Account>> getAccountDetails(@PathVariable("customerId") int customerId) {
+        return ResponseEntity.ok(accountRepository.findByCustomerId(customerId));
     }
 }
