@@ -17,7 +17,7 @@ public class AccountController {
     }
 
     @GetMapping("/account/{customerId}")
-    public ResponseEntity<List<Account>> getAccountDetails(@PathVariable("customerId") int customerId) {
-        return ResponseEntity.ok(accountRepository.findByCustomerId(customerId));
+    public List<Account> getAccountDetails(@PathVariable("customerId") int customerId) {
+        return accountRepository.findByCustomerId(customerId);
     }
 }
