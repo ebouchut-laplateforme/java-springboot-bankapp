@@ -16,7 +16,7 @@ public class AccountController {
         this.accountRepository = accountRepository;
     }
 
-    @GetMapping("/account/{customerId}")
+    @GetMapping("/customer/{customerId}/account")
     public List<Account> getAccountDetails(@PathVariable("customerId") int customerId) {
         return accountRepository.findByCustomerId(customerId);
     }
