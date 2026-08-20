@@ -2,8 +2,9 @@ package com.ericbouchut.java.springboot.bankapp.accounts.controler;
 
 import com.ericbouchut.java.springboot.bankapp.accounts.model.Account;
 import com.ericbouchut.java.springboot.bankapp.accounts.repository.AccountRepository;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 

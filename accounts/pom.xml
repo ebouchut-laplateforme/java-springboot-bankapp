@@ -75,7 +75,17 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
-			</plugin>
+                <configuration>
+                    <image>
+                        <!-- Build an OCI-compliant Docker image automatically in: docker.io/library/ -with the given name -->
+                        <name>ebouchut/${project.artifactId}:${project.version}</name>
+
+                        <!-- Publish the image to the Docker registry -->
+                        <!-- <publish>true</publish> -->
+                    </image>
+                </configuration>
+
+            </plugin>
 		</plugins>
 	</build>
 
